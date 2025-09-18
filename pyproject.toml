@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-housing-classifier"
+version = "0.1.0"
+description = "Telegram reader (regular account) + LangChain(Gemini 2.5 Flash) classifier + Airtable sink"
+requires-python = ">=3.10"
+
+dependencies = [
+  "python-dotenv>=1.0.1",
+  "telethon>=1.36.0",
+  "langchain>=0.3.2",
+  "langchain-google-genai>=2.0.0",
+  "pydantic>=2.8.2",
+  "dateparser>=1.2.0",
+  "pyairtable>=2.3.4",
+  "tenacity>=8.5.0",
+  "pytest>=8.2.0",
+  "pytest-mock>=3.14.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
